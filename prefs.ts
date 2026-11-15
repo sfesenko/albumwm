@@ -186,10 +186,12 @@ class SettingsWidget {
                     new GLib.Variant('ad', varr)
                 );
             });
-            this.builder.get_object(resetElementName).connect('clicked', () => {
-                // text value here should match the gshema value for preset-column-widths
-                element.set_text('38.195%; 50%; 61.804%');
-            });
+            this.builder
+                .get_object<Gtk.Button>(resetElementName)
+                .connect('clicked', () => {
+                    // text value here should match the gshema value for preset-column-widths
+                    element.set_text('38.195%; 50%; 61.804%');
+                });
         };
         cycleProcessor(
             'cycle_widths_entry',

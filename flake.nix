@@ -41,7 +41,7 @@
           version = "unstable";
           src = ./.;
 
-          npmDepsHash = "sha256-s9rys6lcAsljw5PttSSGWtTpS0bRnPcdnRJqCNdjvm8=";
+          npmDepsHash = "sha256-6zWbqKnEpaGntF/G5M5PmaA3S+w1CueUQhUdi+JaLDA=";
 
           nativeBuildInputs = with hostPkgs; [
             glib

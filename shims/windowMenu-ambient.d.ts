@@ -4,8 +4,8 @@
  * registers a new ambient module instead of augmenting an existing one. */
 
 declare module 'resource:///org/gnome/shell/ui/windowMenu.js' {
-    import type Clutter from '@girs/clutter-18';
-    import type Meta from '@girs/meta-18';
+    import type Clutter from '@girs/clutter-51';
+    import type Meta from '@girs/meta-51';
     import { PopupMenu } from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
     export class WindowMenu extends PopupMenu {

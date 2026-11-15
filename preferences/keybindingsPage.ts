@@ -302,6 +302,15 @@ class Keybinding extends GObject.Object implements Gio.ListModel<Combo> {
         );
     }
 
+    declare connect: GObject.SignalMethods<
+        this,
+        Keybinding.SignalSignatures
+    >['connect'];
+    declare emit: GObject.SignalMethods<
+        this,
+        Keybinding.SignalSignatures
+    >['emit'];
+
     declare section: keyof typeof actions;
     declare action: string;
     declare _description: string;
@@ -463,6 +472,15 @@ class Keybinding extends GObject.Object implements Gio.ListModel<Combo> {
     }
 }
 
+declare namespace Keybinding {
+    interface SignalSignatures
+        extends
+            GObject.Object.SignalSignatures,
+            Gio.ListModel.SignalSignatures {
+        changed: () => void;
+    }
+}
+
 export class KeybindingsModel
     extends GObject.Object
     implements Gio.ListModel<Keybinding>
@@ -492,6 +510,15 @@ export class KeybindingsModel
         _removed: number,
         _added: number
     ) => void;
+
+    declare connect: GObject.SignalMethods<
+        this,
+        KeybindingsModel.SignalSignatures
+    >['connect'];
+    declare emit: GObject.SignalMethods<
+        this,
+        KeybindingsModel.SignalSignatures
+    >['emit'];
 
     declare _model: Gio.ListStore<Keybinding>;
     declare _combos: Gtk.FlattenListModel;
@@ -682,6 +709,15 @@ export class KeybindingsModel
                 this.emit(`collisions-changed::${action}`);
             }
         }
+    }
+}
+
+export declare namespace KeybindingsModel {
+    interface SignalSignatures
+        extends
+            GObject.Object.SignalSignatures,
+            Gio.ListModel.SignalSignatures {
+        [signal: `collisions-changed::${string}`]: () => void;
     }
 }
 

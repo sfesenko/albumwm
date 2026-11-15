@@ -486,6 +486,7 @@ export function setupRuntimeDisables() {
  * AlbumWM was enabled.
  */
 export function restoreRuntimeDisables() {
+    // @ts-expect-error property missing in girs
     if (Main.sessionMode.isLocked) {
         return;
     }
@@ -510,6 +511,7 @@ export function setupSwipeTrackers() {
     swipeTrackers = [
         Main?.overview?._overview?._controls?._appDisplay?._swipeTracker, // gnome 49+
         Main?.overview?._swipeTracker, // gnome 40+
+        // @ts-expect-error property missing in girs
         Main?.overview?._overview?._controls?._workspacesDisplay?._swipeTracker, // gnome 40+
         // @ts-expect-error property missing in girs
         Main?.wm?._workspaceAnimation?._swipeTracker, // gnome 40+

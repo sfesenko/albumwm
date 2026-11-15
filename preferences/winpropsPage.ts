@@ -48,6 +48,15 @@ export class WinpropsRow extends Adw.ExpanderRow {
 
     declare winprop: WinPropSpec;
 
+    declare connect: GObject.SignalMethods<
+        this,
+        WinpropsRow.SignalSignatures
+    >['connect'];
+    declare emit: GObject.SignalMethods<
+        this,
+        WinpropsRow.SignalSignatures
+    >['emit'];
+
     declare _accel_revealer: Gtk.Revealer;
     declare _accel_label: Gtk.Label;
     declare _wm_class: Adw.EntryRow;
@@ -234,6 +243,11 @@ export declare namespace WinpropsRow {
     interface ConstructorProps extends Adw.ExpanderRow.ConstructorProps {
         winprop: WinPropSpec;
     }
+
+    interface SignalSignatures extends Adw.ExpanderRow.SignalSignatures {
+        changed: () => void;
+        'row-deleted': () => void;
+    }
 }
 
 export class WinpropsPage extends Adw.PreferencesPage {
@@ -254,6 +268,15 @@ export class WinpropsPage extends Adw.PreferencesPage {
             this
         );
     }
+
+    declare connect: GObject.SignalMethods<
+        this,
+        WinpropsPage.SignalSignatures
+    >['connect'];
+    declare emit: GObject.SignalMethods<
+        this,
+        WinpropsPage.SignalSignatures
+    >['emit'];
 
     declare _winprops: Adw.PreferencesGroup;
 
@@ -307,5 +330,11 @@ export class WinpropsPage extends Adw.PreferencesPage {
         } else if (this._expandedRow === row) {
             this._expandedRow = null;
         }
+    }
+}
+
+export declare namespace WinpropsPage {
+    interface SignalSignatures extends Adw.PreferencesPage.SignalSignatures {
+        changed: () => void;
     }
 }

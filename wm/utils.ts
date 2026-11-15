@@ -7,7 +7,6 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Ripples from 'resource:///org/gnome/shell/ui/ripples.js';
 import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 
-import type GObject from 'gi://GObject?version=2.0';
 import type { Monitor } from 'resource:///org/gnome/shell/ui/layout.js';
 
 const Display = global.display;
@@ -19,7 +18,8 @@ let touchSignals: Signals | null = null;
 let touchCoords: [number, number] | undefined;
 let inTouch = false;
 
-type SignalHandler = Parameters<GObject.Object['connect']>[1];
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type SignalHandler = (...args: any[]) => any;
 
 /**
  * Anything connectable (a GObject or any object with Signals.addSignalMethods).

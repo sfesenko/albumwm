@@ -283,7 +283,7 @@ export function update(space: Tiling.Space, dx: number, t: number) {
 export function done(space: Tiling.Space) {
     if (!Number.isFinite(space.vx) || space.length === 0) {
         endGesture(space);
-        space.hState = -1;
+        space.hState = undefined;
         return;
     }
 
