@@ -133,10 +133,6 @@ function isValidBinding(combo: Combo) {
     return true;
 }
 
-function isEmptyBinding(combo: Combo) {
-    return combo.keyval === 0 && combo.mods === 0 && combo.keycode === 0;
-}
-
 class Combo extends GObject.Object {
     static {
         GObject.registerClass(
@@ -354,7 +350,7 @@ class Keybinding extends GObject.Object implements Gio.ListModel<Combo> {
 
     get label() {
         const labels = [...this.combos]
-            .filter(c => !isEmptyBinding(c))
+            .filter(c => !c.disabled)
             .map(c => c.label);
 
         let label = labels.length === 0 ? _('Disabled') : labels.join(', ');
@@ -442,13 +438,13 @@ class Keybinding extends GObject.Object implements Gio.ListModel<Combo> {
         const keystrs = this._settings.get_strv(this.action) || [];
         const combos = keystrs
             .map(translateAboveTab)
-            .map((keystr): [number, number] => {
-                if (keystr === '') return [0, 0];
+            .map(keystr => {
                 const [, keyval, mods] = Gtk.accelerator_parse(keystr);
-                return [keyval, mods ?? 0];
+                return new Combo({ keyval, mods: mods ?? 0 });
             })
-            .map(([keyval, mods]) => new Combo({ keyval, mods }));
+            .filter(c => !c.disabled);
 
+        /* A lone placeholder row stands for "no shortcuts". */
         if (combos.length === 0) {
             combos.push(new Combo());
         }
@@ -458,7 +454,7 @@ class Keybinding extends GObject.Object implements Gio.ListModel<Combo> {
 
     _store() {
         let filtered = [...this.combos]
-            .filter(c => !isEmptyBinding(c))
+            .filter(c => !c.disabled)
             .map(c => c.keystr);
         if (filtered.length === 0) {
             filtered = [''];
