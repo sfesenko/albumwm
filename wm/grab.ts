@@ -37,7 +37,8 @@ let virtualPointer: Clutter.VirtualInputDevice;
  */
 export function getVirtualPointer() {
     if (!virtualPointer) {
-        virtualPointer = Clutter.get_default_backend()
+        virtualPointer = global.stage.context
+            .get_backend()
             .get_default_seat()
             .create_virtual_device(Clutter.InputDeviceType.POINTER_DEVICE);
     }
