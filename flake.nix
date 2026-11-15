@@ -2,13 +2,14 @@
   description = "Tiled, scrollable window management for GNOME Shell";
 
   inputs."nixpkgs".url = "github:NixOS/nixpkgs/nixos-unstable";
-  inputs."nixpkgs-gnome-next".url = "github:theCapypara/nixpkgs/gnome51";
+  # Re-enable once there's a staging branch for the next GNOME release.
+  #inputs."nixpkgs-gnome-next".url = "github:theCapypara/nixpkgs/gnome51";
 
   outputs =
     {
       self,
       nixpkgs,
-      nixpkgs-gnome-next,
+      #nixpkgs-gnome-next,
       flake-utils,
       ...
     }:
@@ -82,7 +83,7 @@
         };
 
         packages.vm = mkVm self.nixosConfigurations.testbox;
-        packages.vm-gnome-next = mkVm self.nixosConfigurations.testbox-gnome-next;
+        #packages.vm-gnome-next = mkVm self.nixosConfigurations.testbox-gnome-next;
       }
     )
     // {
@@ -167,7 +168,7 @@
           )
           {
             testbox = nixpkgs;
-            testbox-gnome-next = nixpkgs-gnome-next;
+            #testbox-gnome-next = nixpkgs-gnome-next;
           };
     };
 }
